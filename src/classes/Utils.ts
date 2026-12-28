@@ -177,10 +177,24 @@ export class Utils {
     }
   }
 
+  /**
+   * The pricing phase an offer settles into after any trial or introductory phase.
+   *
+   * @internal
+   */
+  recurringPhase(offer: IapticOffer): IapticPricingPhase {
+    return offer.pricingPhases[offer.pricingPhases.length - 1];
+  }
+
+  /**
+   * Recurring price of an offer, converted to a monthly amount in micros.
+   *
+   * Trials and introductory phases are ignored.
+   */
   monthlyPriceMicros(offer: IapticOffer) {
-    const firstPhase = offer.pricingPhases[0];
-    const price = firstPhase.priceMicros;
-    const period = firstPhase.billingPeriod;
+    const phase = this.recurringPhase(offer);
+    const price = phase.priceMicros;
+    const period = phase.billingPeriod;
     const unit = period?.slice(-1) ?? 'M';
     const quantity = parseInt(period?.slice(1, -1) ?? '1');
     switch (unit) {
@@ -189,9 +203,9 @@ export class Utils {
       case 'Y':
         return price / (quantity * 12);
       case 'W':
-        return price / (quantity * 4);
+        return price * 52 / (quantity * 12);
       case 'D':
-        return price / (quantity * 365);
+        return price * 365 / (quantity * 12);
     }
     return price;
   }
