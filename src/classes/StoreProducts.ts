@@ -297,8 +297,8 @@ export class StoreProducts {
     }
     if (product.platform === 'ios') {
       const finalPhase: IapticPricingPhase = {
-        price: product.price,
-        priceMicros: parseFloat(product.introductoryPriceAsAmountIOS ?? '0') * 1000000,
+        price: product.localizedPrice ?? product.price,
+        priceMicros: Math.round(parseFloat(product.price ?? '0') * 1000000),
         currency: product.currency,
         billingPeriod: formatBillingPeriodIOS(parseInt(product.subscriptionPeriodNumberIOS ?? '0'), product.subscriptionPeriodUnitIOS),
         paymentMode: "PayAsYouGo",

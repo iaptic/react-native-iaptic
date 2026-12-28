@@ -30,7 +30,7 @@ export const ProductPrice = (props: ProductPriceProps) => {
   else if (product.offers.length > 1) {
     const cheapest = utils.cheapestOffer(product);
     const monthlyPrice = utils.monthlyPriceMicros(cheapest);
-    const currency = cheapest.pricingPhases[0].currency;
+    const currency = utils.recurringPhase(cheapest).currency;
     const formattedPrice = utils.formatCurrency(monthlyPrice, currency ?? 'USD');
     
     // Get localized string and split around placeholder

@@ -1,5 +1,19 @@
 # Release Notes
 
+## 2.2.1
+
+Fixes the prices shown by the built-in paywall (`IapticSubscriptionView`, `IapticProductPrice`).
+
+- **"Starting at" ignores trials and intro offers.** It now shows the recurring price.
+  A $9.99/month plan with a free trial showed "starting at $0 per month"; it now shows
+  "starting at $9.99 per month". `IapticRN.utils.monthlyPriceMicros()` and
+  `cheapestOffer()` now use an offer's last (recurring) pricing phase.
+- **Weekly and daily prices are converted to monthly correctly** (×52/12 and ×365/12).
+  A $4.99/week plan counted as $1.25/month; it now counts as ~$21.62/month.
+- **iOS: the full-price pricing phase carries the regular price.** `priceMicros` came from
+  the intro price (0 with a free trial or no intro), and `price` had no currency symbol
+  (`"9.99"`). It is now the regular amount and the localized price (`"$9.99"`).
+
 ## 2.2.0
 
 Offer code redemption on iOS, via `@iaptic/react-native-iap@13.1.0` (iOS 27 result-based StoreKit API).
